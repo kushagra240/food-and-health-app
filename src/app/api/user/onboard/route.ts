@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { resend, EMAIL_FROM } from "@/lib/resend";
+import { WelcomeEmail } from "@/components/emails/WelcomeEmail";
 
 export async function POST(req: Request) {
   try {
@@ -20,6 +22,18 @@ export async function POST(req: Request) {
     if (error) {
       console.error("Supabase insert error:", error);
       return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    // Trigger Welcome Email
+    try {
+        await resend.emails.send({
+            from: EMAIL_FROM,
+            to: (await req.json()).email || "user@example.com", // In real apps, get from Clerk
+            subject: "Welcome to NutriAI!",
+            react: WelcomeEmail({ firstName: "" })
+        });
+    } catch (e) {
+        console.error("Email trigger failed:", e);
     }
 
     return NextResponse.json({ success: true });

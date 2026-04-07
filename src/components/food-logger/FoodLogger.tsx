@@ -159,7 +159,9 @@ export default function FoodLogger() {
                 </div>
               ) : analysis && (
                 <div>
+                  <label htmlFor="food-name" className="sr-only">Food Name</label>
                   <input 
+                    id="food-name"
                     className="text-2xl font-bold bg-transparent border-b border-transparent hover:border-slate-300 focus:outline-none focus:border-emerald-500 w-full mb-1"
                     value={analysis.food_name} 
                     onChange={e => setAnalysis({...analysis, food_name: e.target.value})}
@@ -182,15 +184,19 @@ export default function FoodLogger() {
                 { label: "Fat", key: "fat_g", suffix: "g", color: "bg-yellow-50 text-yellow-700" },
               ].map(macro => (
                 <div key={macro.key} className={`p-4 rounded-xl ${macro.color}`}>
-                  <div className="text-xs font-semibold uppercase tracking-wider opacity-70 mb-1">{macro.label}</div>
+                  <label htmlFor={`macro-${macro.key}`} className="text-xs font-semibold uppercase tracking-wider opacity-70 mb-1 block">
+                    {macro.label}
+                  </label>
                   <div className="flex items-baseline">
                     <input 
+                      id={`macro-${macro.key}`}
                       type="number"
+                      aria-label={`${macro.label} value in ${macro.suffix}`}
                       className="bg-transparent font-bold text-2xl w-full focus:outline-none focus:bg-white/50 rounded"
                       value={analysis[macro.key]}
                       onChange={e => setAnalysis({...analysis, [macro.key]: parseFloat(e.target.value) || 0})}
                     />
-                    <span className="ml-1 opacity-80">{macro.suffix}</span>
+                    <span className="ml-1 opacity-80" aria-hidden="true">{macro.suffix}</span>
                   </div>
                 </div>
               ))}

@@ -1,26 +1,17 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "./globals.css";
 import { Inter } from "next/font/google";
+import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ClerkProvider } from "@clerk/nextjs";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+const inter = Inter({ 
+  subsets: ["latin"], 
+  variable: "--font-sans" 
 });
 
 export const metadata: Metadata = {
   title: "NutriAI - Smart Food Assistant",
-  description: "Your personalized smart food assistant",
+  description: "Identify food, track macros, and build better habits with AI.",
 };
 
 export default function RootLayout({
@@ -30,10 +21,8 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en" className={cn("font-sans", inter.variable)}>
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        >
+      <html lang="en" className={cn("min-h-screen bg-background font-sans antialiased", inter.variable)} suppressHydrationWarning>
+        <body className="min-h-screen bg-background text-foreground">
           {children}
         </body>
       </html>

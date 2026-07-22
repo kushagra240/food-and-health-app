@@ -16,9 +16,12 @@ export function useNutrition() {
       if (res.ok) {
         const json = await res.json();
         setData(json);
+      } else {
+        setData({ summary: { calories: 0, protein_g: 0, carbs_g: 0, fat_g: 0, fiber_g: 0, logs: [] }, target: 2000 });
       }
     } catch (e) {
       console.error(e);
+      setData({ summary: { calories: 0, protein_g: 0, carbs_g: 0, fat_g: 0, fiber_g: 0, logs: [] }, target: 2000 });
     }
     setLoading(false);
   };

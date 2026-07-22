@@ -4,11 +4,11 @@ import { Utensils, LayoutDashboard, Calendar, Navigation, Settings } from "lucid
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const navItems = [
-    { label: "Dashboard", href: "/", icon: LayoutDashboard },
-    { label: "Log Meal", href: "/log", icon: Utensils },
-    { label: "Meal Plan", href: "/meals", icon: Calendar },
-    { label: "Explore", href: "/restaurants", icon: Navigation },
-    { label: "Settings", href: "/settings", icon: Settings },
+    { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+    { label: "Log Meal", href: "/dashboard/log", icon: Utensils },
+    { label: "Meal Plan", href: "/dashboard/meals", icon: Calendar },
+    { label: "Explore", href: "/dashboard/restaurants", icon: Navigation },
+    { label: "Settings", href: "/dashboard/settings/billing", icon: Settings },
   ];
 
   return (

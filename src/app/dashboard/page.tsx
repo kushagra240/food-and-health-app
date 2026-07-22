@@ -28,7 +28,7 @@ export default function DashboardPage() {
           <h1 className="text-3xl font-bold text-slate-900 mb-1">Hello, {user?.firstName || "there"}!</h1>
           <p className="text-slate-500">Here's your nutritional summary for today.</p>
         </div>
-        <Link href="/log" className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-full font-semibold flex items-center transition-colors shadow-sm">
+        <Link href="/dashboard/log" className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-full font-semibold flex items-center transition-colors shadow-sm">
           <Plus className="w-5 h-5 mr-2" />
           Log Food
         </Link>
@@ -97,7 +97,7 @@ export default function DashboardPage() {
         <div className="p-6">
           {summary.logs.length === 0 ? (
             <div className="text-center py-8 text-slate-400">
-              No food logged yet today. <Link href="/log" className="text-emerald-500 hover:underline">Log something amazing!</Link>
+              No food logged yet today. <Link href="/dashboard/log" className="text-emerald-500 hover:underline">Log something amazing!</Link>
             </div>
           ) : (
             <div className="space-y-4">
